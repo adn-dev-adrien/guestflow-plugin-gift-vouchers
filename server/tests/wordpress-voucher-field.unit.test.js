@@ -8,6 +8,11 @@ const fs = require('fs');
 const path = require('path');
 
 const PLUGIN = path.join(__dirname, '..', '..', '..', '..', '..', 'integrations', 'wordpress', 'guestflow-booking');
+// The site's connector has its own repository: without it these assertions are skipped, by name (specs/plugins/plugin-core-kit.md rule 7).
+if (!fs.existsSync(PLUGIN)) {
+  test('skipped: requires wordpress', { skip: 'requires wordpress' }, () => {});
+  return;
+}
 const read = (...parts) => fs.readFileSync(path.join(PLUGIN, ...parts), 'utf8');
 
 const view = require('../../../tests/helpers/wordpressBookingSource').bookingViewSource();
