@@ -6,6 +6,15 @@
  */
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+// The site's connector has its own repository: without it these assertions are skipped, by name (specs/plugins/plugin-core-kit.md rule 7).
+const CONNECTOR = path.join(__dirname, '../../../../../integrations/wordpress/guestflow-booking');
+if (!fs.existsSync(CONNECTOR)) {
+  test('skipped: requires wordpress', { skip: 'requires wordpress' }, () => {});
+  return;
+}
 
 const client = require('../../../../../integrations/wordpress/guestflow-booking/assets/voucher-code.js');
 const server = require('../code');
